@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online School Admission Form</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Custom styles to give a "school form" feel */
+   
+     :root{
+      --accent:rgb(78, 23, 118);
+      --bg:#0f172a;
+       --card:#0b1220;
+      --muted:#94a3b8;
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+
+
+     }
+
+    .card-school{
+      border-radius: 1rem;
+      box-shadow: 0 8px 30px rgba(17,24,39,0.06);
+      border: 1%;
+      border-color: black;
+    }
+    .form-section-title{
+      background-color: var(--accent);
+      color: white;
+      padding: .5rem .75rem;
+      border-radius: .5rem;
+      display: inline-block;
+      margin-bottom: .75rem;
+      font-weight: 600;
+    }
+    .required::after{content: " *";color: #d00}
+    .note{font-size:.9rem;color:#666}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9 col-md-10">
+        <div class="card card-school p-4">
+          <div class="d-flex align-items-center mb-3">
+            <img src="https://cdn-icons-png.flaticon.com/512/1995/1995525.png" alt="school" width="56" class="me-3">
+            <div>
+              <h3 class="mb-0">Skv Public School</h3>
+              <small class="text-muted">Online Admission Form - Academic Year 2025-26</small>
+            </div>
+          </div>
+
+          <form id="admissionForm" novalidate>
+            <!-- Student Details -->
+            <div class="mb-4">
+              <div class="form-section-title"><b>Student Details</b></div>
+              <div class="row g-3 mt-2">
+                <div class="col-md-6">
+                  <label class="form-label required">Student Full Name</label>
+                  <input type="text" class="form-control" id="studentName" placeholder="e.g. Rahul Sharma" required>
+                  <div class="invalid-feedback">Please enter the student's full name.</div>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label required">Date of Birth</label>
+                  <input type="date" class="form-control" id="dob" required>
+                  <div class="invalid-feedback">Please enter date of birth.</div>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Gender</label>
+                  <select class="form-select" id="gender">
+                    <option value="">Choose...</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+
+                <div class="col-md-4">
+                  <label class="form-label required">Applying For Class</label>
+                  <select class="form-select" id="classApplied" required>
+                    <option value="">Select class</option>
+                    <option>Nursery</option>
+                    <option>KG</option>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                    <option>6</option>
+                    <option>7</option>
+                    <option>8</option>
+                    <option>9</option>
+                    <option>10</option>
+                  </select>
+                  <div class="invalid-feedback">Please choose a class.</div>
+                </div>
+
+                <div class="col-md-4">
+                  <label class="form-label">Previous School</label>
+                  <input type="text" class="form-control" id="prevSchool" placeholder="If any">
+                </div>
+
+                <div class="col-md-4">
+                  <label class="form-label">Upload Photo (optional)</label>
+                  <input class="form-control" type="file" id="photoUpload" accept="image/*">
+                  <div class="form-text note">Max 2MB. JPG/PNG preferred.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Parent / Guardian Details -->
+            <div class="mb-4">
+              <div class="form-section-title"><b>Parent / Guardian Details</b></div>
+              <div class="row g-3 mt-2">
+                <div class="col-md-6">
+                  <label class="form-label required">Parent / Guardian Name</label>
+                  <input type="text" class="form-control" id="parentName" required>
+                  <div class="invalid-feedback">Please provide a parent or guardian name.</div>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label required">Relationship</label>
+                  <input type="text" class="form-control" id="relation" placeholder="e.g. Father, Mother" required>
+                  <div class="invalid-feedback">Please state relationship.</div>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label required">Contact Number</label>
+                  <input type="tel" class="form-control" id="contact" placeholder="+91 98765 43210" pattern="[0-9+\- ]{7,}" required>
+                  <div class="invalid-feedback">Please enter a contact number.</div>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label required">Email</label>
+                  <input type="email" class="form-control" id="email" placeholder="parent@example.com" required>
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label required">Address</label>
+                  <textarea class="form-control" id="address" rows="2" required></textarea>
+                  <div class="invalid-feedback">Please enter address.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Emergency & Medical -->
+            <div class="mb-4">
+              <div class="form-section-title"><b>Emergency & Medical</b></div>
+              <div class="row g-3 mt-2">
+                <div class="col-md-6">
+                  <label class="form-label">Emergency Contact Name</label>
+                  <input type="text" class="form-control" id="emName">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Emergency Contact Number</label>
+                  <input type="tel" class="form-control" id="emContact" pattern="[0-9+\- ]{7,}">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Medical Notes / Allergies</label>
+                  <textarea class="form-control" id="medical" rows="2" placeholder="If any"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Documents & Declaration -->
+            <div class="mb-4">
+              <div class="form-section-title"><b>Documents & Declaration</b></div>
+              <div class="row g-3 mt-2">
+                <div class="col-md-6">
+                  <label class="form-label">Birth Certificate / DOB Proof</label>
+                  <input class="form-control" type="file" id="dobProof" accept="application/pdf,image/*">
+                  <div class="form-text note">PDF or image. Max 5MB.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Any Other Document (optional)</label>
+                  <input class="form-control" type="file" id="otherDoc">
+                </div>
+
+                <div class="col-12 mt-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="declaration" required>
+                    <label class="form-check-label required" for="declaration">I declare that the information provided is true to the best of my knowledge.</label>
+                    <div class="invalid-feedback">You must accept the declaration before submitting.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="note">Fields marked with <span class="text-danger">*</span> are mandatory.</div>
+              <div>
+                <button type="reset" class="btn btn-outline-secondary me-2"><b>>Reset</b></button>
+                <button type="submit" class="btn btn-primary">Submit Application</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="result" class="mt-3" style="display:none;"></div>
+        </div>
+
+        <footer class="text-center mt-3 small text-muted">Powered by Sunrise Public School • &copy; 2025</footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS and simple client-side validation -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Simple client-side form validation and preview of submission
+    (function(){
+      const form = document.getElementById('admissionForm');
+      const resultBox = document.getElementById('result');
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        if(!form.checkValidity()){
+          form.classList.add('was-validated');
+          return;
+        }
+
+        // Gather form data and show a friendly preview (in real app you'd send to server)
+        const data = new FormData(form);
+        const summary = {
+          studentName: data.get('studentName') || document.getElementById('studentName').value,
+          dob: data.get('dob') || document.getElementById('dob').value,
+          classApplied: document.getElementById('classApplied').value,
+          parentName: document.getElementById('parentName').value,
+          contact: document.getElementById('contact').value,
+          email: document.getElementById('email').value,
+        };
+
+        resultBox.style.display = 'block';
+        resultBox.className = 'alert alert-success mt-3';
+        resultBox.innerHTML = `Application submitted successfully!\n\n<strong>${escapeHtml(summary.studentName)}</strong> applied for <strong>${escapeHtml(summary.classApplied)}</strong>.<br>We will contact <strong>${escapeHtml(summary.parentName)}</strong> at <strong>${escapeHtml(summary.contact)}</strong> or <strong>${escapeHtml(summary.email)}</strong> soon.`;
+
+        // In a production site: send 'data' to server using fetch() or similar.
+        // form.reset(); // optionally reset the form
+      }, false);
+
+      function escapeHtml(str){
+        if(!str) return '';
+        return str.replace(/[&<>"']/g, function(c){
+          return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c];
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
